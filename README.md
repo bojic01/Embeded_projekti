@@ -9,9 +9,9 @@
 
 ## Hardverski akcelerator DFS algoritma namenjenog procesu generisanja lavirinata
   Glavni cilj ovog projekta je bilo da se DFS algortim koji se korsiti u procesu genrisanja lavirinata realzijuje u hardveru - FPGA platformi. Ceo proces razvoja digitalnog sistema je tekao kroz 4 faze:
-    1. ESL (eng. Electronic System Level) faza
-    2. RTL (eng. Register transfer level) faza
-    3. UVM faza
+    1. ESL (eng. Electronic System Level) faza\
+    2. RTL (eng. Register transfer level) faza\
+    3. UVM faza\
     4. Softverska faza
     
   **ESL faza** predstavlja modelovanje sistema na visokom nivou apstrakcije. Prvi korak je bio definisanje specifikacije sistema, odnosno sta sistem treba da radi, sta su mu ulazi a sta izazi, koja su mu ogranicenja itd. Sledeci korak je bio kreiranje izvrsne specifikacije u jeziku visokog nivoa (C/C++) kako bi proverili simulacijom da li napisani kod radi onako kako je definisano specifikacijom. Treci korak je bio profajliranje napisanog koda pomocu valgrind (tacnije njegovog alata callgrind) kako bi pronasli uska grla, odnosno funkcije koje trose najveci broj procesorskih instrukcija. Dobijeni rezultati su pokazali da najveci deo procesorskih instrukcija odlazi na izvrsavanje funkcije koja generise lavirint primenom pomenutog algoritma, i na osnvou toga je doneta odluka da ta funkcionalnost bude implementirana u hardveru, dok ostale funkcionalnosti kao sto su resavanje lavirinata primenom A* algoritma, prikaz lavirinata mogu da se izvrsavaju u softveru. Time je zavrsen deo vezan za particionisanje, gde je doneta odluka sta ide u hardver a sta u softver. Nakon toga na scenu stupa virtuelna platforma.
