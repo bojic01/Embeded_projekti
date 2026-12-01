@@ -8,7 +8,7 @@
   4. Pametna basta
 
 ## Hardverski akcelerator DFS algoritma namenjenog procesu generisanja lavirinata
-  Glavni cilj ovog projekta je bilo da se DFS algortim koji se korsiti u procesu genrisanja lavirinata realzijuje u hardveru - FPGA platformi. Ceo proces razvoja digitalnog sistema je tekao kroz 4 faze:
+  Glavni cilj ovog projekta je bilo da se DFS algortim koji se korsiti u procesu genrisanja lavirinata realzijuje u hardveru - FPGA platformi. Ceo proces razvoja digitalnog sistema je tekao kroz 4 faze:\
     1. ESL (eng. Electronic System Level) faza\
     2. RTL (eng. Register transfer level) faza\
     3. UVM faza\
