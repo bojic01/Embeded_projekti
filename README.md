@@ -7,7 +7,7 @@
   3. Opticki alarmni sistem
   4. Pametna basta
 
-## Hardverski akcelerator DFS algoritma namenjenog procesu generisanja lavirinata
+# Hardverski akcelerator DFS algoritma namenjenog procesu generisanja lavirinata
   &nbsp;&nbsp;Glavni cilj ovog projekta je bilo da se DFS algoritam koji se koristi u procesu generisanja lavirinata realizuje u hardveru - FPGA platformi. Ceo proces razvoja digitalnog sistema je tekao kroz 4 faze:\
     1. ESL (eng. Electronic System Level) faza\
     2. RTL (eng. Register transfer level) faza\
@@ -18,7 +18,27 @@
   &nbsp;&nbsp;Virtuelna platforma predstavlja softverski model celokupnog sistema, koji omogucava kompletnu simulaciju SoC (eng. System on Chip) na racunaru bez potrebe za fizickim hardverom. Glavni razlog za ovaj pristup lezi u potrebi za efikasnijim razvojem sistema. Ona je implementirana u C++ programskom jeziku pomocu systemC biblioteke. Komunikacija izmedju komponenti odvija se pomocu TLM protokola.\
   &nbsp;&nbsp;Nakon sto je virtuelnom platformom potvrdjena ispravnost celokupnog sistema, preslo se na **RTL fazu** u kojoj je hardverski deo sistema opisan na nivou registara i implementiran na FPGA platformi.
 ## RTL FAZA   
-  ddddd
+  &nbsp;&nbsp; U okviru ove faze uradjeno je prevodjenje algoritma, koji je implementiran u virtuelnoj platformi tj HARD komponente koja se nalazi unutar nje, u digitalno kolo tj hardver. U tu svrhu koriscena je RT (eng Register Transfer) metodologija.\
+  &nbsp;&nbsp; Prilikom primene pomenute metodologije potrebno je ispostovati 5 koraka koji ova metodologija nalaze:\
+  &nbsp;&nbsp;&nbsp;&nbsp; 1. Sve petlje definisane u algoritmu se menjaju sa if-goto naredbama\
+  &nbsp;&nbsp;&nbsp;&nbsp; 2. Definisanje interfejsa digitalnog sistema\
+  &nbsp;&nbsp;&nbsp;&nbsp; 3. Kreiranje controlpath-a\
+  &nbsp;&nbsp;&nbsp;&nbsp; 4. Kreiranje datapath-a\
+  &nbsp;&nbsp;&nbsp;&nbsp; 5. Pisanje VHDL modela\
+  &nbsp;&nbsp; Hardver koji se projektuje treba da izgeneise lavirint i shodno tome prilikom definisanja interfejsa potrebno je imati interfejs za redove i kolone. Sama struktura koju hardver izgenrise je prevelika za skladistenje u registrima pa je odluceno da ce taj rezultat biti smesten u BRAM memoriju. Takodje, algoritam radi i sa strukturom stack ( u njoj se nalaz cvorovi koji cekaju na obradu) koja je velika i ona ce takodje biti implementirana kao BRAM memorija. Na osnou ovoga, moze se zakljucti da hardver pored interfejsa za redove i kolone mora imati interfejs za komunikaciju sa pomenutim memorijama.\
+  &nbsp;&nbsp;Controlpath modul zadaje redosled izvrsavanja operacija, dok datapath modul sluzi da izvrsava proracune gde se svaka promenljiva definisana u softverskoj izvedbi mapira u registre, a sve opereacija nad tim promenljivama na odgovarajuce funkcionalne jedinice ( sabiraci, mnozaci..).\
+  &nbsp;&nbsp; Kada su ova dva modula kreiran, moze se pristupiti pisanju VHDL modela. Ispravnost sistema je ispitana pomocu testbench-a.
+  &nbsp;&nbsp; Da bi ovako projektovani hardver mogao da komunicira sa procesorom, iskoriscen je AXI Lite interfejs. To znaci da pored pomenutih interfejsa sistem treab opremiti i sa AXI interfejsima. Ispranost sistem je ponovo ispitana pomocu tetsbench-a.
+  &nbsp;&nbsp; Nakon uspesne provere sistema, projektovani sistem se pakuje u jedinstevno IP jezgro koje se integrise u zynq platformu, koristeci vivado ip integrator. 
+  &nbsp;&nbsp; Projektovano ip jezgro predstavlja logicki dizajn koji je potrebno prevesti u  fizicku strukutur fpga cipa. Ovaj proces obuhvata sintezu i implementaciju. Nakon toga analiziraju se rezultati dobijeni pomocu pomenutih analzia tj analizira se utrosenost hardverskih resursa, kriticna putanja i max frekvencija rada sistema. Pored pomenutih parametra bilo je potrebno definisati jos dva parametra koja definisu svaki digitalni sistem a to su propusna moc i kasnjenje.
+  &nbsp;&nbsp; Kada su zavrsene ove analize pristupilo se genrisanju bitstream-a i progreamiraje ploce u Vitis-u pomocu jednostane bare-metal aplikacije, cime je potvrdjeno da kompletan sistem radi onako kako se od njega ocekuje.
+  
+
+
+
+
+
+  
   
 
 
