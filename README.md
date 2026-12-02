@@ -37,6 +37,8 @@
 ## SOFTVERSKA FAZA
 &nbsp;&nbsp;Četvrta faza projekta obuhvata razvoj Linux drajvera i korisničke aplikacije za projektovani hardver. Osnovna uloga drajvera je prijem parametara potrebnih za generisanje lavirinta, pokretanje algoritma i omogućavanje pristupa dobijenom rezultatu. Za komunikaciju sa IP jezgrom definisan je skup registara preko kojih se prosleđuju osnovni parametri, kao što su broj redova i kolona, signal za pokretanje rada i signal koji označava da je hardver završio proračune. Ovi registri su dostupni preko AXI-Lite magistrale i čine osnovni interfejs za konfiguraciju i kontrolu hardvera. Lavirint koji hardver generiše smešta se u memorijski prostor predviđen za čuvanje rezultata. Za pristup ovom memorijskom prostoru iz korisničke aplikacije koristi se mehanizam memorijskog mapiranja, čime je omogućeno direktno pristupanje memoriji lavirinta bez kopiranja podataka između korisničkog i kernel prostora. Drajver pri tome obezbeđuje odgovarajuće mapiranje i pristup memorijskom prostoru. Korisnička aplikacija predstavlja softverski deo sistema koji omogućava slanje potrebnih parametara i preuzimanje rezultata za dalju obradu.
 
+# Autonomno vozilo za pracenje izvora svetlosti
+
 
 
 
