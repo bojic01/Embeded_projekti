@@ -46,7 +46,14 @@
 
 &nbsp;&nbsp;Što se tiče same izrade, projektovali smo i fizički napravili dve štampane ploče u Altium Designer-u – jednu za napajanje i drugu za glavnu logiku. Sistem se napaja sa 9V baterije, a napon se stabilizuje na potrebnih 5V pomoću 7805 regulatora. Za bežičnu komunikaciju i prenos podataka iskorišćeni su HC-05 Bluetooth modul i MAX232 kolo za serijsku vezu. Kompletan firmver je napisan u C jeziku u MPLABX okruženju, a za programiranje samog čipa korišćen je PICkit 2 programator.
 
+# Opticki alarmni sistem
+&nbsp;&nbsp;Sistem je realizovan kao elektronsko kolo koje detektuje prekid laserskog snopa i kao reakciju aktivira zvučnu signalizaciju (zujalicu). Osnovni princip rada zasniva se na laserskom modulu koji konstantno usmerava svetlost na fotootpornik (LDR). Kada snop nesmetano pada na LDR, njegova otpornost je veoma mala. U momentu kada se laserski snop prekine (prolaskom objekta ili osobe), otpornost fotootpornika naglo raste, što menja napon u naponskom razdelniku i pokreće dalju obradu signala.
 
+Taj promenljivi naponski signal dovodi se na ulaz operacionog pojačavača LM358, koji u ovom kolu ima ulogu komparatora. Kada dođe do prekida laserskog snopa, izlaz operacionog pojačavača menja svoje stanje i dovodi NPN tranzistor (BC547) u zakočenje. Kada tranzistor prestane da provodi, napon na njegovom kolektoru raste do vrednosti napajanja. Upravo taj skok napona predstavlja triger signal koji se dovodi na pin 2 tajmera NE555.
+
+Kao centralna komponenta za generisanje alarma, NE555 tajmer je povezan u bistabilnom režimu rada. Kada napon na njegovom triger ulazu padne ispod 1/3 napona napajanja, tajmer se okida i na svom izlazu daje visok naponski nivo koji aktivira zujalicu. Zujalica ostaje uključena sve dok se ručno ne pritisne taster za reset, koji resetuje tajmer. Važno je napomenuti da reset taster vraća sistem u početno stanje samo ako je laserski snop u međuvremenu ponovo uspostavljen na LDR-u; u suprotnom, alarm ostaje aktivan. 
+
+Kompletan sistem se napaja pomoću baterije od 9V, što je sasvim dovoljno za stabilan rad lasera, fotootpornika, integrisanih kola i zujalice. U okviru projektovanja, u Altium Designer-u je nacrtana kompletna električna šema i dizajnirana štampana ploča (PCB). Pre fizičke realizacije prototipa, funkcionalnost kola je detaljno verifikovana kroz simulacije u online alatima kao što je Falstad, a zatim je kolo uspešno povezano i testirano na protobordu. Konačno testiranje obuhvatilo je merenja u realnim uslovima pomoću osciloskopa, gde su praćeni naponski nivoi na ključnim tačkama u kolu (na ulazu i izlazu operacionog pojačavača, na kolektoru tranzistora i na izlazu NE555 tajmera), kako bi se potvrdilo da sistem ispravno reaguje na prekid laserskog snopa.
 
 
 
